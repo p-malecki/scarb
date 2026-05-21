@@ -9,9 +9,7 @@ use cairo_lang_defs::ids::NamedLanguageElementId;
 use cairo_lang_filesystem::flag::{Flag, FlagsGroup};
 use cairo_lang_filesystem::ids::{FlagId, FlagLongId};
 use cairo_lang_starknet::contract::ContractDeclaration;
-use cairo_lang_starknet_classes::allowed_libfuncs::{
-    AllowedLibfuncsError, BUILTIN_EXPERIMENTAL_LIBFUNCS_LIST, ListSelector,
-};
+use cairo_lang_starknet_classes::allowed_libfuncs::{AllowedLibfuncsError, ListSelector};
 use cairo_lang_starknet_classes::contract_class::ContractClass;
 use indoc::{formatdoc, indoc, writedoc};
 use salsa::Database;
@@ -77,7 +75,7 @@ pub fn check_allowed_libfuncs<'db>(
                 // instructing how to do this. Otherwise, we know that user knows what they
                 // do, so we do not clutter compiler output.
                 if list_selector == Default::default() {
-                    let experimental = BUILTIN_EXPERIMENTAL_LIBFUNCS_LIST;
+                    let experimental = String::new();
 
                     let scarb_toml = unit
                         .main_component()
